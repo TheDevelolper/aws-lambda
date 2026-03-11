@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "dotnet build --configuration Release",
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "Publish",
+      "type": "shell",
+      "command": "dotnet publish --configuration Release --output ./publish",
+      "problemMatcher": "$msCompile",
+      "dependsOn": ["Build"],
+      "group": "none"
+    },
+    {
+      "label": "Package Lambda",
+      "type": "shell",
+      "command": "cd publish && zip -r ../function.zip .",
+      "dependsOn": ["Publish"],
+      "group": "none"
+    },
+    {
+      "label": "Build & Package",
+      "type": "shell",
+      "command": "dotnet build --configuration Release && dotnet publish --configuration Release --output ./publish && cd publish && zip -r ../function.zip .",
+      "problemMatcher": "$msCompile",
+      "group": "none"
+    }
+  ]
+}
